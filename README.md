@@ -7,13 +7,20 @@ Deep models for breast cancer histopathology are usually fine-tuned on GPUs and 
 ***Pipeline***
 
 ***BPDFHE*** brightness-preserving contrast enhancement (cached offline).
+
 ***Per-fold U-Net*** tissue mask, trained on stain-derived (H&E deconvolution) pseudo-masks.
+
 ***Masked texture features*** gated stain-aware GLCM and run-length features (156 per image) on the grey, hematoxylin and eosin channels.
+
 ***Progressive fine-tuning of DenseNet-121*** (ImageNet weights) with progressive unfreezing, layer-wise learning-rate decay, cached frozen-block inputs, bfloat16 autocast, gradient accumulation and activation checkpointing. Trains on 2 CPU cores.
+
 ***Texture fusion*** with the pooled DenseNet features.
+
 ***SPC head pruning*** (Scaled Policy Constraints, formulated as advantage-weighted knowledge distillation).
+
 ***MF-DLO*** a multi-fidelity Draco Lizard Optimizer with a patient-level fitness that configures each fold.
-Main results
+
+***Main results***
 
 BreakHis, 37-patient subset (3,881 images), five patient-disjoint folds, two seeds (10 runs).
 
@@ -23,21 +30,3 @@ Image-level balanced accuracy	78.99 ± 4.67 %
 AUC	0.874 ± 0.040
 Patient-level accuracy (threshold 0.5)	82.6 %
 Patient-level accuracy (threshold chosen on inner folds)	87.0 %
-
-Findings from the article:
-
-PFT-D121 had the highest mean accuracy and AUC among the compared methods. After Holm correction it was significantly better only than four texture-based or classical baselines, and not significantly different from any CNN-based method.
-SPC pruning was equivalent to the unpruned model within ±2 points.
-Texture fusion, BPDFHE and MF-DLO changed accuracy by less than one point, without demonstrated equivalence.
-CBAM attention lowered accuracy by 5.83 points and destabilized training.
-.
-├── PFT_D121_Colab.ipynb        # Step-by-step Colab notebook (start here)
-├── PFT-D121_colab/
-│   ├── code/
-│   │   ├── colab_setup.py      # environment / data setup
-│   │   ├── run_pipeline.py     # entry point: `quick` and `core` modes
-│   │   └── ...
-│   ├── data/
-│   │   └── Folds.csv           # official patient-disjoint folds
-│   └── requirements.txt
-└── README.md
