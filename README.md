@@ -25,8 +25,13 @@ Deep models for breast cancer histopathology are usually fine-tuned on GPUs and 
 BreakHis, 37-patient subset (3,881 images), five patient-disjoint folds, two seeds (10 runs).
 
 Metric	PFT-D121
+
 Image-level accuracy	78.43 ± 4.66 %
+
 Image-level balanced accuracy	78.99 ± 4.67 %
+
 AUC	0.874 ± 0.040
+
 Patient-level accuracy (threshold 0.5)	82.6 %
+
 Patient-level accuracy (threshold chosen on inner folds)	87.0 %
